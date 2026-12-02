@@ -23,15 +23,9 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "8329170006:AAGbN8hH-9E3vu5XAN0M0H1r_w_j
 ADMIN_ID = 8804163477
 WATERMARK = "@oxyaesl"
 
-# --- АВТОПОИСК ПУТЕЙ (больше не нужно гадать) ---
-BASTIONNE_PATH = "/app/bastionne" # по умолчанию
-P2P_DIR = "/app/dahua-p2p-test" # по умолчанию
-
-for root, dirs, files in os.walk("/app"):
-    if "bastionne" in files:
-        BASTIONNE_PATH = os.path.join(root, "bastionne")
-    if "package.json" in files and "dahua" in root:
-        P2P_DIR = root
+# --- ЖЕСТКИЕ ПУТИ (основаны на том, как распаковывает zip) ---
+BASTIONNE_PATH = "/app/bastionne_new/bastionne"
+P2P_DIR = "/app/dahua-p2p-test"
 
 RESULTS_ROOT = Path("results")
 RESULTS_ROOT.mkdir(exist_ok=True)
