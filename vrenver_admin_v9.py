@@ -23,8 +23,8 @@ BOT_TOKEN = os.environ.get("BOT_TOKEN", "8329170006:AAGbN8hH-9E3vu5XAN0M0H1r_w_j
 ADMIN_ID = 8804163477
 WATERMARK = "@oxyaesl"
 
-# --- ЖЕСТКИЕ ПУТИ (основаны на том, как распаковывает zip) ---
-BASTIONNE_PATH = "/app/bastionne_new/bastionne"
+# --- ТОЧНЫЕ ПУТИ ИЗ ЛОГОВ ---
+BASTIONNE_PATH = "/app/bastionne_new/bastionne-main/bastionne"
 P2P_DIR = "/app/dahua-p2p-test"
 
 RESULTS_ROOT = Path("results")
