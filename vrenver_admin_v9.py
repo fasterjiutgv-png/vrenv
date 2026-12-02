@@ -26,6 +26,20 @@ WATERMARK = "@oxyaesl"
 # ЖЕСТКИЕ ПУТИ ДЛЯ RAILWAY (DOCKER)
 BASTIONNE_PATH = "/app/bastionne_new/bastionne-main/bastionne"
 P2P_DIR = "/app/dahua-p2p-test"
+print("=== ПРОВЕРКА ПУТЕЙ ===")
+if os.path.exists(BASTIONNE_PATH):
+    print(f"Сканер НАЙДЕН по пути: {BASTIONNE_PATH}")
+else:
+    print(f"Сканер НЕ НАЙДЕН по пути: {BASTIONNE_PATH}")
+    for root, dirs, files in os.walk("/app"):
+        if "bastionne" in files:
+            print(f"Настоящий путь к сканеру: {os.path.join(root, 'bastionne')}")
+
+if os.path.exists(P2P_DIR):
+    print(f"P2P НАЙДЕН по пути: {P2P_DIR}")
+else:
+    print(f"P2P НЕ НАЙДЕН по пути: {P2P_DIR}")
+print("======================")
 
 RESULTS_ROOT = Path("results")
 RESULTS_ROOT.mkdir(exist_ok=True)
