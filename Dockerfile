@@ -1,6 +1,5 @@
 FROM python:3.11-slim
 
-# Устанавливаем Node.js и утилиты для распаковки
 RUN apt-get update && apt-get install -y \
     unzip \
     curl \
@@ -12,18 +11,19 @@ WORKDIR /app
 
 COPY . .
 
-# ПРИНУДИТЕЛЬНЫЙ СБРОС КЕША (генерирует случайное число при каждой сборке)
+# Принудительный сброс кеша (чтобы Railway точно пересобрал)
 RUN echo "СБРОС КЕША: $(cat /proc/sys/kernel/random/uuid)"
 
-# Распаковываем архивы (флаг -o перезаписывает, если уже есть)
+# Распаковка
 RUN unzip -o bastionne.zip && unzip -o dahua-p2p.zip
 
-# Ищем файлы и выводим их в логи
-RUN echo "--- СПИСОК ФАЙЛОВ ---" && find /app -name "bastionne" -o -name "dahua-p2p-test" && echo "--- КОНЕЦ СПИСКА ---"
+# Даем права на запуск сканеру (ТЕПЕРЬ ПУТЬ ТОЧНЫЙ!)
+RUN chmod +x /app/bastionne_new/bastionne-main/bastionne
 
-# Устанавливаем зависимости
+# Ставим Python-зависимости
 RUN pip install --no-cache-dir aiogram
 
+# Ставим зависимости для скриншотов
 WORKDIR /app/dahua-p2p-test
 RUN npm install
 
