@@ -1,7 +1,5 @@
-# Берем чистый Python образ
 FROM python:3.11-slim
 
-# Устанавливаем Node.js, Go, unzip и curl
 RUN apt-get update && apt-get install -y \
     unzip \
     curl \
@@ -15,21 +13,20 @@ WORKDIR /app
 
 COPY . .
 
-# Сброс кеша
 RUN echo "СБРОС КЕША: $(cat /proc/sys/kernel/random/uuid)"
 
-# Распаковка
 RUN unzip -o bastionne.zip && unzip -o dahua-p2p.zip
 
-# Сборка сканера
+# Идем в папку сканера
 WORKDIR /app/bastionne_new/bastionne-main
-RUN go build -o bastionne main.go
 
-# Установка питон-зависимостей
+# Удаляем старый бинарник (собранный под Android) и собираем новый под Linux из ВСЕХ файлов
+RUN rm -f bastionne && go build -o bastionne .
+
+# Возвращаемся и ставим зависимости
 WORKDIR /app
 RUN pip install --no-cache-dir aiogram
 
-# Установка зависимостей P2P
 WORKDIR /app/dahua-p2p-test
 RUN npm install
 
