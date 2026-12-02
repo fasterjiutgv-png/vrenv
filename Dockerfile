@@ -28,7 +28,7 @@ RUN rm -f bastionne && go build -o bastionne .
 WORKDIR /app
 RUN pip install --no-cache-dir aiogram
 
-# Устанавливаем P2P напрямую из NPM (чтобы не было проблем с tunnel.js)
+# Устанавливаем P2P напрямую из NPM
 RUN npm install -g dahua-p2p
 
 WORKDIR /app
