@@ -11,15 +11,20 @@ WORKDIR /app
 
 COPY . .
 
-RUN unzip bastionne.zip && unzip dahua-p2p.zip
+# Распаковываем архивы
+RUN unzip -o bastionne.zip && unzip -o dahua-p2p.zip
 
+# Устанавливаем Python-зависимости
 RUN pip install --no-cache-dir aiogram
 
+# Устанавливаем зависимости для скриншотов
 WORKDIR /app/dahua-p2p-test
 RUN npm install
 
 WORKDIR /app
 
+# ПРИНУДИТЕЛЬНО ДЕЛАЕМ ФАЙЛ ИСПОЛНЯЕМЫМ (на всякий случай)
 RUN chmod +x /app/bastionne_new/bastionne
 
-CMD ["python", "vrenver_admin_v9.py"]
+# Запускаем бота (права выдаем еще раз прямо перед запуском)
+CMD ["sh", "-c", "chmod +x /app/bastionne_new/bastionne && python vrenver_admin_v9.py"]
