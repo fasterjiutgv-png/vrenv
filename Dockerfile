@@ -30,6 +30,6 @@ WORKDIR /app
 
 # Делаем файл сканера исполняемым (чтобы он мог запускаться)
 RUN chmod +x /app/bastionne_new/bastionne-main/bastionne
-
+RUN ls -R /app
 # Команда запуска бота
 CMD ["python", "vrenver_admin_v9.py"]
